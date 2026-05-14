@@ -32,7 +32,9 @@ if ('serviceWorker' in navigator) {
 // Global error tracking
 window.addEventListener('error', (e) => {
   console.error('[NightPass Error]', e.message, '@', `${e.filename}:${e.lineno}`)
+  document.body.innerHTML += `<div style="color:red;padding:20px;z-index:9999;position:absolute;top:0;"><h3>Error: ${e.message}</h3><p>${e.filename}:${e.lineno}</p></div>`
 })
 window.addEventListener('unhandledrejection', (e) => {
   console.error('[NightPass Promise]', e.reason)
+  document.body.innerHTML += `<div style="color:red;padding:20px;z-index:9999;position:absolute;top:0;"><h3>Promise Rejection:</h3><pre>${e.reason?.stack || e.reason}</pre></div>`
 })

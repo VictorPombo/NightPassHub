@@ -6,7 +6,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     rollupOptions: {
-      input: 'index-src.html',
+      input: 'index.html',
       output: {
         entryFileNames: 'assets/[name]-[hash].js',
         chunkFileNames: 'assets/[name]-[hash].js',
@@ -15,7 +15,7 @@ export default defineConfig({
     }
   },
   server: {
-    port: 3000,
+    port: 3010,
     open: true
   }
 })
